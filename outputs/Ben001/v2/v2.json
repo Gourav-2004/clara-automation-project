@@ -1,0 +1,130 @@
+{
+  "version": "v2",
+  "account_id": "BEN-001",
+  "company_name": "Ben's Electric Solutions",
+
+  "business_hours": {
+    "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "start": "08:00",
+    "end": "17:00",
+    "timezone": null
+  },
+
+  "office_address": null,
+
+  "services_supported": [
+    "Service calls",
+    "Small jobs",
+    "Odd jobs",
+    "Renovations",
+    "Troubleshooting",
+    "Full projects (new custom home, tenant infill, tenant improvement)",
+    "EV chargers (installation and wiring)",
+    "Hot tub electrical hookups",
+    "Panel changes",
+    "Service maintenance",
+    "Generator connections",
+    "LED lighting upgrades"
+  ],
+
+  "emergency_definition": {
+    "approved_entities": [
+      "GNM Pressure Washing (gas station issues)"
+    ],
+    "general_triggers": [
+      "Gas station pumps down",
+      "Urgent issues requiring immediate attention"
+    ],
+    "restricted_to_approved_entities_after_hours": true
+  },
+
+  "emergency_routing_rules": {
+    "primary_contact": "Ben",
+    "auto_route_to_primary": true,
+    "after_hours_policy": {
+      "approved_entities": "Route to on-call (Ben)",
+      "non_approved_entities": "Log details and callback next business day"
+    },
+    "fallback_if_primary_unavailable": null
+  },
+
+  "non_emergency_routing_rules": {
+    "call_handling": [
+      "Screen call",
+      "Collect name",
+      "Collect address",
+      "Collect phone number",
+      "Collect problem description",
+      "Summarize issue",
+      "Log in dashboard"
+    ],
+    "notifications": {
+      "email": "info@benselectricsolutionsteam.com",
+      "sms": "Ben main business line"
+    },
+    "dashboard_updates": true,
+    "manual_assignment_by_ben": true,
+    "vip_bypass_transfer": true,
+    "intent_based_routing": true,
+    "sequential_escalation_supported": true
+  },
+
+  "call_transfer_rules": {
+    "direct_ben_requests": {
+      "screen_before_transfer": true,
+      "transfer_target": "Ben second number (once configured)"
+    },
+    "vip_numbers_bypass_screening": true,
+    "intent_routing_chain": [
+      "Primary staff",
+      "Person B",
+      "Person C",
+      "Person D"
+    ],
+    "transfer_protocol_defined": true
+  },
+
+  "integration_constraints": {
+    "crm": "Jobber",
+    "crm_status": "In process / coming soon",
+    "accounting_system": "QuickBooks",
+    "calendar_owned_by_clara": false,
+    "manual_data_entry_required": true
+  },
+
+  "after_hours_flow_summary": {
+    "available_24_7": true,
+    "non_emergency": "Collect details and schedule next business day after 08:00",
+    "approved_emergency": "Route to on-call (Ben)",
+    "non_approved_emergency": "Log details and callback next business day",
+    "future_date_booking_supported": true
+  },
+
+  "office_hours_flow_summary": {
+    "qualifies_jobs": true,
+    "asks_probing_questions": true,
+    "suggests_appointment_times": true,
+    "final_confirmation_if_uncertain_duration": true,
+    "filters_sales_calls": true,
+    "captures_full_customer_details": true,
+    "dashboard_updates": true,
+    "membership_upsell_supported": true,
+    "fee_disclosure_policy": "Mention service call fee only if caller asks"
+  },
+
+  "service_call_fee": {
+    "call_out_fee": 115,
+    "includes_initial_hours": 0.5,
+    "hourly_rate_residential": 98,
+    "half_hour_rate": 49,
+    "disclosure_condition": "Only if caller asks about minimum fees"
+  },
+
+  "questions_or_unknowns": [
+    "Timezone for business hours",
+    "Specific fallback procedure if Ben is unavailable for approved emergency calls",
+    "Specific identities of Person B, C, D in escalation chain"
+  ],
+
+  "notes": "v2 update based on onboarding artifacts. Business hours confirmed (Mon-Fri 08:00-17:00). Emergency routing clarified for GNM Pressure Washing. Service call fee structure confirmed. Email/SMS notifications defined. Transfer mechanism via Ben second number clarified."
+}
